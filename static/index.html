@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>PalioBot</title>
+  <style>
+    body {
+      background-color: #f0f2f5;
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background-color: #3f51b5;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    #chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .message {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      white-space: pre-wrap;
+    }
+
+    .user {
+      align-self: flex-end;
+      background-color: #d1e7dd;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background-color: #e2e3e5;
+    }
+
+    #input-container {
+      display: flex;
+      padding: 1rem;
+      background: #fff;
+      border-top: 1px solid #ccc;
+    }
+
+    #question {
+      flex: 1;
+      font-size: 1rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+
+    button {
+      margin-left: 1rem;
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      border: none;
+      background-color: #3f51b5;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #303f9f;
+    }
+  </style>
+</head>
+<body>
+  <header>🤖 PalioBot</header>
+
+  <div id="chat-container"></div>
+
+  <div id="input-container">
+    <textarea id="question" placeholder="Ask anything about Palio..."></textarea>
+    <button onclick="ask()">Send</button>
+  </div>
+
+  <script>
+    async function ask() {
+      const questionBox = document.getElementById("question");
+      const chatContainer = document.getElementById("chat-container");
+      const question = questionBox.value.trim();
+
+      if (!question) return;
+
+      // Mostra domanda utente
+      const userMsg = document.createElement("div");
+      userMsg.className = "message user";
+      userMsg.innerText = question;
+      chatContainer.appendChild(userMsg);
+
+      // Pulizia input e risposta temporanea
+      questionBox.value = "";
+      const botMsg = document.createElement("div");
+      botMsg.className = "message bot";
+      botMsg.innerText = "PalioBot is thinking...";
+      chatContainer.appendChild(botMsg);
+
+      // Scroll automatico
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+
+        const data = await res.json();
+        botMsg.innerText = "🧠 " + data.answer;
+      } catch (err) {
+        botMsg.innerText = "⚠️ Errore nella richiesta: " + err.message;
+      }
+
+      // Scroll automatico
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+  </script>
+</body>
+</html>
