@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <title>PalioBot</title>
+  <title>ChatBot</title>
   <style>
     body {
       background-color: #f0f2f5;
@@ -85,12 +85,12 @@
   </style>
 </head>
 <body>
-  <header>🤖 PalioBot</header>
+  <header>🤖 ChatBot</header>
 
   <div id="chat-container"></div>
 
   <div id="input-container">
-    <textarea id="question" placeholder="Ask anything about Palio..."></textarea>
+    <textarea id="question" placeholder="Ask anything about your files..."></textarea>
     <button onclick="ask()">Send</button>
   </div>
 
@@ -112,7 +112,7 @@
       questionBox.value = "";
       const botMsg = document.createElement("div");
       botMsg.className = "message bot";
-      botMsg.innerText = "PalioBot is thinking...";
+      botMsg.innerText = "ChatBot is thinking...";
       chatContainer.appendChild(botMsg);
 
       // Scroll automatico

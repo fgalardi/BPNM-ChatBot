@@ -22,17 +22,31 @@ embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-b
 vector_store = InMemoryVectorStore(embeddings)
 
 file_paths = [
-    "cleaned/palio/cosa_e_palio.txt",
-    "cleaned/palio/regolamento.txt",
-    "cleaned/palio/orari.txt",
-    "cleaned/palio/domande.txt",
-    "cleaned/palio/sch2025.2.7.txt",
-    "cleaned/palio/sch2024.16.8.txt",
+   "cleaned/palio/cosa_e_palio.txt",
+   "cleaned/palio/regolamento.txt",
+   "cleaned/palio/orari.txt",
+   "cleaned/palio/domande.txt",
+   "cleaned/palio/sch2025.2.7.txt",
+   "cleaned/palio/sch2024.16.8.txt",
     "cleaned/palio/sch2024.4.7.txt",
     "cleaned/palio/sch2023.16.8.txt",
     "cleaned/palio/sch2023.2.7.txt",
     "cleaned/palio/sch2022.17.8.txt"
 ]
+
+file_paths1 = [
+    "cleaned/cucina/Spaghetti-alla-Carbonara.txt",
+    "cleaned/cucina/Polpette-al-sugo.txt",
+    "cleaned/cucina/Tiramisu.txt",
+    "cleaned/cucina/Impasto-per-pizza.txt",
+    "cleaned/cucina/Insalata-di-riso-classica.txt",
+    "cleaned/cucina/Spaghetti-all-Amatriciana.txt",
+    "cleaned/cucina/Spaghetti-alle-vongole.txt",
+    "cleaned/cucina/Filetto-al-pepe-verde.txt",
+    "cleaned/cucina/Pollo-alle-mandorle.txt",
+    "cleaned/cucina/Focaccia-fugassa-alla-genovese.txt"
+]
+
 
 docs = []
 for file_path in file_paths:
