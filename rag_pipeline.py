@@ -22,16 +22,16 @@ embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-b
 vector_store = InMemoryVectorStore(embeddings)
 
 file_paths = [
-    "cleaned/cosa_e_palio.txt",
-    "cleaned/regolamento.txt",
-    "cleaned/orari.txt",
-    "cleaned/domande.txt",
-    "cleaned/sch2025.2.7.txt",
-    "cleaned/sch2024.16.8.txt",
-    "cleaned/sch2024.4.7.txt",
-    "cleaned/sch2023.16.8.txt",
-    "cleaned/sch2023.2.7.txt",
-    "cleaned/sch2022.17.8.txt"
+    "cleaned/palio/cosa_e_palio.txt",
+    "cleaned/palio/regolamento.txt",
+    "cleaned/palio/orari.txt",
+    "cleaned/palio/domande.txt",
+    "cleaned/palio/sch2025.2.7.txt",
+    "cleaned/palio/sch2024.16.8.txt",
+    "cleaned/palio/sch2024.4.7.txt",
+    "cleaned/palio/sch2023.16.8.txt",
+    "cleaned/palio/sch2023.2.7.txt",
+    "cleaned/palio/sch2022.17.8.txt"
 ]
 
 docs = []
