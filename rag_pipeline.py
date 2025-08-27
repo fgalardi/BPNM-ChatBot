@@ -21,7 +21,7 @@ embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-b
 
 vector_store = InMemoryVectorStore(embeddings)
 
-file_paths = [
+file_paths1 = [
    "cleaned/palio/cosa_e_palio.txt",
    "cleaned/palio/regolamento.txt",
    "cleaned/palio/orari.txt",
@@ -34,7 +34,7 @@ file_paths = [
     "cleaned/palio/sch2022.17.8.txt"
 ]
 
-file_paths1 = [
+file_paths = [
     "cleaned/cucina/Spaghetti-alla-Carbonara.txt",
     "cleaned/cucina/Polpette-al-sugo.txt",
     "cleaned/cucina/Tiramisu.txt",
