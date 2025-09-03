@@ -49,7 +49,7 @@ file_paths = [
 
 
 docs = []
-for file_path in file_paths:
+for file_path in file_paths1:
     loader = TextLoader(file_path, encoding="utf-8")
     docs.extend(loader.load())
 
