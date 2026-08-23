@@ -2,15 +2,13 @@
 
 A Retrieval-Augmented Generation (RAG) pipeline that turns any curated set of web pages into a multilingual conversational assistant, evaluated with an LLM-as-judge framework across four quality dimensions on two contrasting knowledge domains.
 
-Built as a project for the *Business and Project Management* course, University of Pisa (2024–2025), by [Francesco Galardi](https://github.com/) and [Andrea Vagnoli](https://github.com/AndreaVGN).
+Built as a project for the *Business and Project Management* course, University of Pisa (2024–2025)
 
 ---
 
 ## Motivation
 
 Cultural, historical and thematic websites publish large volumes of valuable content, but that content is often verbose, unstructured and hard to navigate. This project demonstrates that virtually any website can be adapted to the RAG paradigm and turned into an interactive information retrieval system, letting users query the underlying corpus in natural language — in any language the LLM supports — instead of browsing dozens of pages.
-
-The approach is aimed at public institutions, cultural foundations and organizations that want to turn static archives into conversational, user-centered experiences.
 
 ---
 
@@ -118,22 +116,3 @@ python main.py
 ```
 
 To index a different corpus, add your pages to `html_pages/` and re-run `preprocessing.ipynb`.
-
----
-
-## Future work
-
-- Expand the knowledge base to a larger number of pages.
-- Implement a more sophisticated retrieval strategy (reranking, hybrid sparse/dense retrieval).
-- Extend chunk retrieval beyond plain text to tabular and other structured content.
-- Support multi-hop question answering, where the evidence needed for an answer is spread across several chunks.
-- Close the correctness gap identified in the evaluation — the clearest priority for the next iteration.
-
----
-
-## References
-
-- [LangSmith — RAG evaluation tutorial](https://docs.smith.langchain.com/evaluation/tutorials/rag)
-- [LangChain — RAG tutorial](https://python.langchain.com/docs/tutorials/rag/)
-
-Full project documentation: [`BPMN_Project_Documentation_Galardi_Vagnoli.pdf`](BPMN_Project_Documentation_Galardi_Vagnoli.pdf)
